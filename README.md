@@ -93,7 +93,7 @@ TrackletConstructor:
 CompressionKernels_step0attached:
   block_size: {type: values, values: [64, 128, 192, 256]}                 # non-multiples of the warp size are dropped
 CFDecodeZSDenseLink:
-  block_size: {type: single, values: {nvidia: 32, amd: 64}}               # fixed
+  block_size: {type: single, values: {nvidia: 32, amd: warp}}             # fixed; warp: one warp of the device
 ```
 The minimum blocks per SM/CU is always sampled, up to what fits. A `PAR_*` entry is `{type: range, min, max}`, `{type: values, values}` or `{type: block_size_range, min, max_value, step}`. Each study records its tune space, and a continued run stops if a step's space has changed.
 
